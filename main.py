@@ -17,7 +17,7 @@ driver = webdriver.Firefox(service=Service(GeckoDriverManager().install()), opti
 print("✅ Firefox launched")
 
 # Go to property page
-url = "https://qpublic.schneidercorp.com/Application.aspx?AppID=927&LayerID=18058&PageTypeID=4&PageID=8077&Q=1022924893&KeyValue=R0066440"
+url = "https://qpublic.schneidercorp.com/Application.aspx?AppID=927&LayerID=18058&PageTypeID=4&PageID=8077&Q=1022924893&KeyValue=R0009801"
 driver.get(url)
 print("🌐 Navigated to:", url)
 
@@ -31,25 +31,11 @@ try:
 except Exception as e:
     print("⚠️ Could not find or click 'Agree':", e)
 
-# Scrape Owner Name + Mailing Address
-try:
-    time.sleep(2)
-
-    # Owner + mailing
-    owner_name = driver.find_element(By.ID, "ctlBodyPane_ctl01_ctl01_rptOwner_ctl00_lnkOwnerName_lblSearch").text
-    address_line1 = driver.find_element(By.ID, "ctlBodyPane_ctl01_ctl01_rptOwner_ctl00_lblAddress").text
-    address_line2 = driver.find_element(By.ID, "ctlBodyPane_ctl01_ctl01_rptOwner_ctl00_lblCityStateZip").text
-    mailing_address = f"{address_line1.strip()} {address_line2.strip()}"
-
-    print("📬 Owner Name:", owner_name)
-    print("🏠 Mailing Address:", mailing_address)
-
-except Exception as e:
-    print("⚠️ Could not extract owner/mailing info:", e)
 
 # Situs Address
 try:
-    situs_address = driver.find_element(By.XPATH, "//td[contains(text(),'Location Address')]/following-sibling::td").text
+    summary_table = driver.find_element(By.XPATH, "(//table[contains(@class, 'tabular-data-two-column')])[1]")
+    situs_address = summary_table.find_element(By.XPATH, ".//tr[th[normalize-space()='Location Address']]//span").text
     print("📍 Situs Address:", situs_address)
 except Exception as e:
     print("⚠️ Could not extract Situs Address:", e)
